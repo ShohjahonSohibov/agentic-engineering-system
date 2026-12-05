@@ -1,0 +1,13 @@
+{
+  "$schema": "../core/project-profile.schema.json",
+  "schema_version": 1,
+  "project": "example-service",
+  "protected_branches": ["main", "release/*"],
+  "production_patterns": ["release/*", "production.example.test"],
+  "approval_gates": ["open-pr", "merge", "deploy-production", "external-write"],
+  "checks": {
+    "build": ["replace-with-build-command"],
+    "test": ["replace-with-test-command"],
+    "invariants": ["replace-with-invariant-check"]
+  }
+}

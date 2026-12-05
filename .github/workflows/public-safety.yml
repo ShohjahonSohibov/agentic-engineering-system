@@ -1,0 +1,30 @@
+name: Public safety review
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  public-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject sensitive filenames in history
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden='(^|/)(\.env|auth\.json|credentials\.json|id_rsa|id_ed25519)$'
+          if git log --all --name-only --pretty=format: | grep -E "$forbidden"; then
+            echo "Sensitive filename found in Git history" >&2
+            exit 1
+          fi
+
+      - name: Audit current public content
+        run: ./scripts/audit-public-content.sh

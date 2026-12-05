@@ -1,0 +1,8 @@
+flowchart LR
+    H[Human] --> O[Orchestrator]
+    O --> W[Specialist]
+    W --> V[Verifier]
+    V -->|FAIL| W
+    V -->|PASS| G{Human gate}
+    G --> E[External action]
+    E --> R[Runtime evidence]

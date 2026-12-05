@@ -1,0 +1,16 @@
+{
+  "$schema": "../../core/project-profile.schema.json",
+  "schema_version": 1,
+  "project": "acme-orders",
+  "protected_branches": ["main", "release/*"],
+  "production_patterns": ["release/*", "production.example.test"],
+  "approval_gates": ["open-pr", "merge", "deploy-production", "external-write"],
+  "checks": {
+    "build": ["dotnet build"],
+    "test": [
+      "dotnet test tests/Acme.Orders.UnitTests",
+      "dotnet test tests/Acme.Orders.IntegrationTests"
+    ],
+    "invariants": ["dotnet format --verify-no-changes"]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/agentic-engineering-system/agent-spec.schema.json",
+  "title": "Canonical agent specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "description",
+    "capabilities",
+    "mutation_policy",
+    "evidence_policy",
+    "instructions"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 600
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["read", "search", "shell", "write", "web", "issue-tracker"]
+      }
+    },
+    "mutation_policy": {
+      "enum": ["read-only", "workspace-write", "external-write"]
+    },
+    "evidence_policy": {
+      "enum": ["required", "recommended"]
+    },
+    "instructions": {
+      "type": "string",
+      "minLength": 40
+    }
+  }
+}

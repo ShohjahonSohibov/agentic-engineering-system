@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project": "acme-orders",
+  "protected_branches": ["stable", "production/*"],
+  "production_patterns": ["production", "prod.example.test"],
+  "approval_gates": ["open-pr", "merge", "deploy-production", "external-write"],
+  "checks": {
+    "build": ["make build"],
+    "test": ["make test"],
+    "invariants": ["make architecture-check"]
+  }
+}

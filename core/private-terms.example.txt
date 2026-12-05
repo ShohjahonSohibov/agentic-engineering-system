@@ -1,0 +1,4 @@
+# Keep the real denylist outside version control. One literal term per line.
+internal-company-name
+customer-domain.example
+private-ticket-prefix
